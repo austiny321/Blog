@@ -10,6 +10,9 @@ if (isset($_POST['submit'])) {
     $createpassword = filter_var($_POST['createpassword'], FILTER_SANITIZE_FULL_SPECIAL_CHARS);
     $confirmpassword = filter_var($_POST['confirmpassword'], FILTER_SANITIZE_FULL_SPECIAL_CHARS);
     $avatar = $_FILES['avatar'];
+    //Used Git to solve this.
+    // $hashed_password = '';
+    // $avatar_name = '';
 
     // validate input values
     if (!$firstname) {

@@ -1,7 +1,7 @@
 <?php
 include 'partials/header.php';
 
-// fetch users from the databade but not curent user
+// fetch users from the database but not curent user
 $current_admin_id = $_SESSION['user-id'];
 
 $query = "SELECT * FROM users WHERE NOT id=$current_admin_id";
@@ -39,6 +39,26 @@ $users = mysqli_query($connection, $query);
             <p>
                 <?= $_SESSION['edit-user'];
                 unset($_SESSION['edit-user']);
+                ?>
+            </p>
+        </div>
+    <?php elseif (isset($_SESSION['delete-user'])) : // shows if delete user was NOT successful
+    ?>
+
+        <div class="alert__message success container">
+            <p>
+                <?= $_SESSION['delete-user'];
+                unset($_SESSION['delete-user']);
+                ?>
+            </p>
+        </div>
+    <?php elseif (isset($_SESSION['delete-user-success'])) : // shows if delete user was successful
+    ?>
+
+        <div class="alert__message success container">
+            <p>
+                <?= $_SESSION['delete-user-success'];
+                unset($_SESSION['delete-user-success']);
                 ?>
             </p>
         </div>

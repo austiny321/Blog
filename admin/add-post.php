@@ -9,24 +9,24 @@ include 'partials/header.php'
         <div class="alert__message error">
             <p>This is an error message</p>
         </div>
-        <form action="" enctype="multipart/form-data">
-            <input type="text" placeholder="Title">
-            <select>
-                <option value="1">Travel</option>
+        <form action="<?= ROOT_URL ?>admin/add-post-logic.php" method="POST" enctype="multipart/form-data">
+            <input type="text" name="title" placeholder="Title">
+            <select name="category">
+                <option value="0">Travel</option>
                 <option value="1">Art</option>
-                <option value="1">Science & Technology</option>
-                <option value="1">Travel</option>
-                <option value="1">Travel</option>
-                <option value="1">Travel</option>
+                <option value="2">Science & Technology</option>
+                <option value="3">Health</option>
+                <option value="4">Education</option>
+                <option value="5">Business</option>
             </select>
-            <textarea rows="10" placeholder="Body"></textarea>
+            <textarea rows="10" name="body" placeholder="Body"></textarea>
             <div class="form__control inline">
-                <input type="checkbox" id="is_featured" checked>
+                <input type="checkbox" name="is_featured" value="" id="is_featured" checked>
                 <label for="is_featured">Featured</label>
             </div>
             <div class="form_control">
                 <label for="thumbnail">Add Thumbnail</label>
-                <input type="file" id="thumbnail">
+                <input type="file" name="thumbnail" id="thumbnail">
             </div>
             <button type="submit" class="btn">Add Post</button>
         </form>

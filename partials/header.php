@@ -9,6 +9,8 @@ if (isset($_SESSION['user-id'])) {
     $result = mysqli_query($connection, $query);
     $avatar = mysqli_fetch_assoc($result) ?: $avatar;
 }
+
+$search = filter_var($_GET['search'] ?? '', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 ?>
 
 
@@ -46,7 +48,7 @@ if (isset($_SESSION['user-id'])) {
                         </div>
                         <ul>
                             <li><a href="<?php echo ROOT_URL ?>admin/index.php">Dashboard</a></li>
-                            <li><a href="logout.php">Logout</a></li>
+                            <li><a href="<?= ROOT_URL ?>logout.php">Logout</a></li>
                         </ul>
                     </li>
                 <?php else: ?>

@@ -1,43 +1,41 @@
 <?php
 include 'partials/header.php';
 
+if (isset($_GET['id'])) {
+    $id = filter_var($_GET['id'], FILTER_SANITIZE_NUMBER_INT);
+    $query = "SELECT posts.*, users.id AS user_id, users.firstname, users.lastname, users.avatar
+    FROM posts 
+    LEFT JOIN users
+    ON posts.author_id = users.id 
+    WHERE posts.id=$id";
+    $result = mysqli_query($connection, $query);
+    $post = mysqli_fetch_assoc($result);
+} else {
+    header('location: ' . ROOT_URL . 'index.php');
+    die();
+}
+
 ?>
 
 
 <section class="singlepost">
     <div class="container singlepost__container">
-        <h2>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Distinctio, in!</h2>
+
+        <h2><?= $post['title'] ?></h2>
         <div class="post__author">
             <div class="post__author-avatar">
-                <img src="./Images/avatar2.jpg">
+                <img src="<?= ROOT_URL ?>Images/<?= $post['avatar'] ?>">
             </div>
             <div class="post__author-info">
-                <h5>By: Jane Doe</h5>
-                <small>June 10, 2022 - 07:23</small>
+                <h5>By: <?= $post['firstname'] ?> <?= $post['lastname'] ?></h5>
+                <small><?= $post['date_time'] ?></small>
             </div>
         </div>
         <div class="singlepost__thumbnail">
-            <img src="./Images/blog33.jpg">
+            <img src="<?= ROOT_URL ?>Images/<?= $post['thumbnail'] ?>">
         </div>
         <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Expedita nobis doloribus dolore assumenda
-            dignissimos reprehenderit quis magni rerum adipisci modi voluptas ab illo quidem enim corporis, saepe
-            nam molestias at vitae ipsa. Soluta molestias facilis quam commodi vero rem consequatur?
-        </p>
-        <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Expedita nobis doloribus dolore assumenda
-            dignissimos reprehenderit quis magni rerum adipisci modi voluptas ab illo quidem enim corporis, saepe
-            nam molestias at vitae ipsa. Soluta molestias facilis quam commodi vero rem consequatur?
-        </p>
-        <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Expedita nobis doloribus dolore assumenda
-            dignissimos reprehenderit quis magni rerum adipisci modi voluptas ab illo quidem enim corporis, saepe
-            nam molestias at vitae ipsa. Soluta molestias facilis quam commodi vero rem consequatur?
-        </p>
-        <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Expedita nobis doloribus dolore assumenda
-            dignissimos reprehenderit quis magni rerum adipisci modi voluptas ab illo quidem enim corporis, saepe
-            nam molestias at vitae ipsa. Soluta molestias facilis quam commodi vero rem consequatur?
+            <?= $post['body'] ?>
         </p>
     </div>
 </section>

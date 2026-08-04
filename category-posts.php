@@ -1,197 +1,100 @@
 <?php
 include 'partials/header.php';
 
+$categories_query = "SELECT * FROM categories";
+$categories_result = mysqli_query($connection, $categories_query);
+
+if (isset($_GET['id'])) {
+    $id = filter_var($_GET['id'], FILTER_SANITIZE_NUMBER_INT);
+
+    // Get category name
+    $category_query = "SELECT * FROM categories WHERE id = $id";
+    $category_result = mysqli_query($connection, $category_query);
+    $category = mysqli_fetch_assoc($category_result);
+
+
+    // Get posts inside category
+    $posts_query = "SELECT posts.*, users.firstname, users.lastname, users.avatar
+                FROM posts
+                LEFT JOIN users
+                ON posts.author_id = users.id
+                WHERE posts.category = $id
+                ORDER BY posts.id DESC";
+
+    $posts_result = mysqli_query($connection, $posts_query);
+} else {
+    header('location: ' . ROOT_URL . 'index.php');
+    die();
+}
+
+
+
 ?>
 
 
 
 
-<header class="category__title">
-    <h2>Category Title</h2>
-</header>
+<?php if ($category): ?>
+
+    <header class="category__title">
+        <h2><?= $category['title'] ?></h2>
+    </header>
+
+<?php else: ?>
+
+    <header class="category__title">
+        <h2><?= $category['title'] ?></h2>
+    </header>
+
+<?php endif; ?>
 <!-- ========================== END OF CATEGORY TITLE ========================== -->
 
+<?php if ($category): ?>
+    <section class="posts">
+        <div class="container posts__container">
+            <?php while ($post = mysqli_fetch_assoc($posts_result)): ?>
 
-<section class="posts">
-    <div class="container posts__container">
-        <article class="post">
-            <div class="post__thumbnail">
-                <img src="Images/blog2.jpg">
-            </div>
-            <div class="post__info">
-                <a href="category-posts.html" class="category__button">Wild Life</a>
-                <h3 class="post__title"><a href="post.html">Lorem ipsum, dolor sit amet consectetur adipisicing
-                        elit. Natus quidem perspiciatis atque officiis harum! Vitae eligendi possimus, impedit, fuga
-                        quis enim quas eos et dignissimos repellat asperiores, magnam atque. Explicabo?</a></h3>
-                <p class="post__body">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Esse aliquam modi mollitia
-                    reprehenderit asperiores unde, dolores quo hic corporis nesciunt. Earum corrupti saepe et iure
-                    sit deserunt expedita totam fugiat.
-                </p>
-                <div class="post__author">
-                    <div class="post__author-avatar">
-                        <img src="Images/avatar3.jpg">
+                <article class="post">
+                    <div class="post__thumbnail">
+                        <img src="<?= ROOT_URL ?>images/<?= $post['thumbnail'] ?>">
                     </div>
-                    <div class="post__author-info">
-                        <h5>By John Mills</h5>
-                        <small>June 13, 2022 - 10:34</small>
-                    </div>
-                </div>
-            </div>
-        </article>
-        <article class="post">
-            <div class="post__thumbnail">
-                <img src="Images/blog3.jpg">
-            </div>
-            <div class="post__info">
-                <a href="" class="category__button">Wild Life</a>
-                <h3 class="post__title"><a href="post.html">Lorem ipsum, dolor sit amet consectetur adipisicing
-                        elit. Natus quidem perspiciatis atque officiis harum! Vitae eligendi possimus, impedit, fuga
-                        quis enim quas eos et dignissimos repellat asperiores, magnam atque. Explicabo?</a></h3>
-                <p class="post__body">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Esse aliquam modi mollitia
-                    reprehenderit asperiores unde, dolores quo hic corporis nesciunt. Earum corrupti saepe et iure
-                    sit deserunt expedita totam fugiat.
-                </p>
-                <div class="post__author">
-                    <div class="post__author-avatar">
-                        <img src="Images/avatar4.jpg">
-                    </div>
-                    <div class="post__author-info">
-                        <h5>By John Mills</h5>
-                        <small>June 13, 2022 - 10:34</small>
-                    </div>
-                </div>
-            </div>
-        </article>
-        <article class="post">
-            <div class="post__thumbnail">
-                <img src="Images/blog4.jpg">
-            </div>
-            <div class="post__info">
-                <a href="" class="category__button">Wild Life</a>
-                <h3 class="post__title"><a href="post.html">Lorem ipsum, dolor sit amet consectetur adipisicing
-                        elit. Natus quidem perspiciatis atque officiis harum! Vitae eligendi possimus, impedit, fuga
-                        quis enim quas eos et dignissimos repellat asperiores, magnam atque. Explicabo?</a></h3>
-                <p class="post__body">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Esse aliquam modi mollitia
-                    reprehenderit asperiores unde, dolores quo hic corporis nesciunt. Earum corrupti saepe et iure
-                    sit deserunt expedita totam fugiat.
-                </p>
-                <div class="post__author">
-                    <div class="post__author-avatar">
-                        <img src="Images/avatar5.jpg">
-                    </div>
-                    <div class="post__author-info">
-                        <h5>By John Mills</h5>
-                        <small>June 13, 2022 - 10:34</small>
-                    </div>
-                </div>
-            </div>
-        </article>
-        <article class="post">
-            <div class="post__thumbnail">
-                <img src="Images/blog6.jpg">
-            </div>
-            <div class="post__info">
-                <a href="" class="category__button">Wild Life</a>
-                <h3 class="post__title"><a href="post.html">Lorem ipsum, dolor sit amet consectetur adipisicing
-                        elit. Natus quidem perspiciatis atque officiis harum! Vitae eligendi possimus, impedit, fuga
-                        quis enim quas eos et dignissimos repellat asperiores, magnam atque. Explicabo?</a></h3>
-                <p class="post__body">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Esse aliquam modi mollitia
-                    reprehenderit asperiores unde, dolores quo hic corporis nesciunt. Earum corrupti saepe et iure
-                    sit deserunt expedita totam fugiat.
-                </p>
-                <div class="post__author">
-                    <div class="post__author-avatar">
-                        <img src="Images/avatar7.jpg">
-                    </div>
-                    <div class="post__author-info">
-                        <h5>By John Mills</h5>
-                        <small>June 13, 2022 - 10:34</small>
-                    </div>
-                </div>
-            </div>
-        </article>
-        <article class="post">
-            <div class="post__thumbnail">
-                <img src="Images/blog7.jpg">
-            </div>
-            <div class="post__info">
-                <a href="" class="category__button">Wild Life</a>
-                <h3 class="post__title"><a href="post.html">Lorem ipsum, dolor sit amet consectetur adipisicing
-                        elit. Natus quidem perspiciatis atque officiis harum! Vitae eligendi possimus, impedit, fuga
-                        quis enim quas eos et dignissimos repellat asperiores, magnam atque. Explicabo?</a></h3>
-                <p class="post__body">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Esse aliquam modi mollitia
-                    reprehenderit asperiores unde, dolores quo hic corporis nesciunt. Earum corrupti saepe et iure
-                    sit deserunt expedita totam fugiat.
-                </p>
-                <div class="post__author">
-                    <div class="post__author-avatar">
-                        <img src="Images/avatar8.jpg">
-                    </div>
-                    <div class="post__author-info">
-                        <h5>By John Mills</h5>
-                        <small>June 13, 2022 - 10:34</small>
-                    </div>
-                </div>
-            </div>
-        </article>
-        <article class="post">
-            <div class="post__thumbnail">
-                <img src="Images/blog8.jpg">
-            </div>
-            <div class="post__info">
-                <a href="" class="category__button">Wild Life</a>
-                <h3 class="post__title"><a href="post.html">Lorem ipsum, dolor sit amet consectetur adipisicing
-                        elit. Natus quidem perspiciatis atque officiis harum! Vitae eligendi possimus, impedit, fuga
-                        quis enim quas eos et dignissimos repellat asperiores, magnam atque. Explicabo?</a></h3>
-                <p class="post__body">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Esse aliquam modi mollitia
-                    reprehenderit asperiores unde, dolores quo hic corporis nesciunt. Earum corrupti saepe et iure
-                    sit deserunt expedita totam fugiat.
-                </p>
-                <div class="post__author">
-                    <div class="post__author-avatar">
-                        <img src="Images/avatar9.jpg">
-                    </div>
-                    <div class="post__author-info">
-                        <h5>By John Mills</h5>
-                        <small>June 13, 2022 - 10:34</small>
-                    </div>
-                </div>
-            </div>
-        </article>
-        <article class="post">
-            <div class="post__thumbnail">
-                <img src="Images/blog9.jpg">
-            </div>
-            <div class="post__info">
-                <a href="" class="category__button">Wild Life</a>
-                <h3 class="post__title"><a href="post.html">Lorem ipsum, dolor sit amet consectetur adipisicing
-                        elit. Natus quidem perspiciatis atque officiis harum! Vitae eligendi possimus, impedit, fuga
-                        quis enim quas eos et dignissimos repellat asperiores, magnam atque. Explicabo?</a></h3>
-                <p class="post__body">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Esse aliquam modi mollitia
-                    reprehenderit asperiores unde, dolores quo hic corporis nesciunt. Earum corrupti saepe et iure
-                    sit deserunt expedita totam fugiat.
-                </p>
-                <div class="post__author">
-                    <div class="post__author-avatar">
-                        <img src="Images/avatar10.jpg">
-                    </div>
-                    <div class="post__author-info">
-                        <h5>By John Mills</h5>
-                        <small>June 13, 2022 - 10:34</small>
-                    </div>
-                </div>
-            </div>
-        </article>
 
-    </div>
-</section>
+                    <div class="post__info">
+                        <a href="category-posts.php?id=<?= $id ?>" class="category__button">
+                            <?= $category['title'] ?>
+                        </a>
+
+                        <h3 class="post__title">
+                            <a href="post.php?id=<?= $post['id'] ?>">
+                                <?= $post['title'] ?>
+                            </a>
+                        </h3>
+
+                        <p class="post__body">
+                            <?= $post['body'] ?>
+                        </p>
+
+                        <div class="post__author">
+                            <div class="post__author-avatar">
+                                <img src="<?= ROOT_URL ?>images/<?= $post['avatar'] ?>">
+                            </div>
+
+                            <div class="post__author-info">
+                                <h5>By <?= $post['firstname'] ?> <?= $post['lastname'] ?></h5>
+                                <small><?= $post['date_time'] ?></small>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            <?php endwhile; ?>
+
+        </div>
+    </section>
+
+<?php else: ?>
+
+<?php endif; ?>
 <!--================= END OF POSTS ========================-->
 
 
@@ -199,12 +102,12 @@ include 'partials/header.php';
 
 <section class="category__buttons">
     <div class="container category__buttons-container">
-        <a href="" class="category__button">Art</a>
-        <a href="" class="category__button">Wild Life</a>
-        <a href="" class="category__button">Travel</a>
-        <a href="" class="category__button">Science & Technology</a>
-        <a href="" class="category__button">Food</a>
-        <a href="" class="category__button">Music</a>
+        <?php while ($category = mysqli_fetch_assoc($categories_result)) : ?>
+
+            <a href="category-posts.php?id=<?= $category['id'] ?>" class="category__button">
+                <?= $category['title'] ?>
+            </a>
+        <?php endwhile; ?>
     </div>
 </section>
 <!--================= END OF CATEGORY BUTTONS ========================-->

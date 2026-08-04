@@ -41,5 +41,29 @@ const hideSidebar = () => {
     hideSidebarBtn.style.display = 'none';
 }
 
-showSidebarBtn.addEventListener('click', showSidebar);
-hideSidebarBtn.addEventListener('click', hideSidebar);
+// SAFEGUARD: Only add event listeners if the navbar buttons exist on this specific page
+if (showSidebarBtn && hideSidebarBtn) {
+    showSidebarBtn.addEventListener('click', showSidebar);
+    hideSidebarBtn.addEventListener('click', hideSidebar);
+}
+
+// Prevents nav and sidebar from stubbornly displaying after resizing the window
+window.addEventListener('resize', () => {
+
+    // NAVBAR: 1024px breakpoint
+    if (window.innerWidth > 1024) {
+        navItems.removeAttribute('style');
+        openNavBtn.removeAttribute('style');
+        closeNavBtn.removeAttribute('style');
+    }
+
+    // SIDEBAR: 600px breakpoint
+    if (window.innerWidth > 600) {
+        // Safeguard to ensure these elements exist on the current page before modifying them
+        if (sidebar && showSidebarBtn && hideSidebarBtn) {
+            sidebar.removeAttribute('style');
+            showSidebarBtn.removeAttribute('style');
+            hideSidebarBtn.removeAttribute('style');
+        }
+    }
+});

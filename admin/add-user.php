@@ -14,7 +14,7 @@ unset($_SESSION['add-user-data']);
 
 
 
-<section class="form_section">
+<section class="form__section">
     <div class="container form__section-container">
         <h2>Add User</h2>
         <?php if (isset($_SESSION['add-user'])): ?>
@@ -24,7 +24,6 @@ unset($_SESSION['add-user-data']);
                     unset($_SESSION['add-user']); ?>
                 </p>
             </div>
-
         <?php endif ?>
         <form action="<?= ROOT_URL ?>admin/add-user-logic.php" enctype="multipart/form-data" method="POST">
             <input type="text" name="firstname" value="<?= $firstname ?>" placeholder="First Name">
